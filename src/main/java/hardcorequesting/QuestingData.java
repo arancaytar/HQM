@@ -632,10 +632,9 @@ public class QuestingData {
                 team = new Team(getName());
                 team.loadData(version, dr, light);
             } else {
-            	int _team = dr.readData(DataBitHelper.TEAMS);
-            	if (teams.contains(_team)) {
-                	team = teams.get(_team);
-            	}
+                int _team = dr.readData(DataBitHelper.TEAMS);
+                if (_team < teams.size())
+                    team = teams.get(_team);
             }
 
 
